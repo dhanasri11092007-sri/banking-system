@@ -1,0 +1,470 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultJava Demo — Banking Management System (OOP Learning Prototype)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="frontend/styles.css" />
+</head>
+<body>
+  <!-- Bank-Themed First-Load Demo Splash Screen -->
+  <div id="loading-screen" class="loading-screen" role="status" aria-live="polite" aria-label="Loading demo banking dashboard">
+    <div class="loading-card">
+      <div class="loading-badge">EDUCATIONAL DEMO PROTOTYPE</div>
+      <div class="coin-stage" aria-hidden="true">
+        <div class="coin-ring"></div>
+        <div class="coin-disc">₹</div>
+      </div>
+      <h1 class="loading-title">Preparing your demo banking dashboard…</h1>
+      <p class="loading-subtitle">
+        Fictional sample data only • No real bank connection or real financial transactions
+      </p>
+      <div class="loading-progress-track" aria-hidden="true">
+        <div class="loading-progress-bar"></div>
+      </div>
+      <div class="loading-actions">
+        <button id="skip-loading-btn" type="button" class="btn btn-ghost btn-sm">
+          Enter Dashboard Now
+        </button>
+        <button id="splash-reduced-motion-btn" type="button" class="btn btn-ghost btn-sm">
+          Use Reduced Motion
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Global Controls -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <span>₹</span>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name">VaultJava</span>
+            <span class="demo-pill" title="Learning prototype using fictional data only">DEMO MODE</span>
+          </div>
+          <p class="brand-tagline">Java OOP Banking Management System • Learning Prototype</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span id="runtime-badge" class="runtime-badge" title="Active execution runtime">
+          Connecting…
+        </span>
+
+        <button id="reduced-motion-toggle" type="button" class="btn btn-outline btn-sm" aria-pressed="false" title="Toggle reduced motion animations">
+          <span class="control-dot" aria-hidden="true"></span>
+          <span id="reduced-motion-label">Motion: Standard</span>
+        </button>
+
+        <button id="theme-toggle" type="button" class="btn btn-outline btn-sm" aria-pressed="false" title="Switch between Dark and Light themes">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Light Theme</span>
+        </button>
+
+        <button id="reset-demo-btn" type="button" class="btn btn-ghost btn-sm" title="Reset sample accounts and demo history">
+          Reset Demo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard -->
+  <main class="container main-content">
+    <!-- Persistent Demo Disclaimer Banner -->
+    <div class="disclaimer-banner" role="note">
+      <span class="disclaimer-tag">FICTIONAL DATA ONLY</span>
+      <p>
+        This is an educational Object-Oriented Programming prototype. Balances, accounts, goals, and projections are simulated locally and do not connect to any real bank or payment network.
+      </p>
+    </div>
+
+    <!-- Account Overview & Summary KPIs -->
+    <section class="overview-grid" aria-label="Demo Account Overview">
+      <!-- Primary Account Card -->
+      <article class="card account-hero-card">
+        <div class="account-hero-top">
+          <div>
+            <div class="eyebrow-row">
+              <span class="eyebrow">ACTIVE DEMO ACCOUNT</span>
+              <span class="demo-pill demo-pill-sm">Demo Mode</span>
+            </div>
+            <h2 id="holder-name" class="holder-name">Aarav Sharma (Demo)</h2>
+            <div class="account-meta-row">
+              <span id="account-type-badge" class="account-type-badge">Savings Account</span>
+              <span id="masked-account-number" class="mono account-number">XXXX-XXXX-4821</span>
+            </div>
+          </div>
+
+          <!-- Polymorphic Account Switcher -->
+          <div class="account-switcher" role="group" aria-label="Switch OOP Account Subclass">
+            <button type="button" class="switch-tab active" data-account-id="savings-demo">
+              SavingsAccount
+            </button>
+            <button type="button" class="switch-tab" data-account-id="current-demo">
+              CurrentAccount
+            </button>
+          </div>
+        </div>
+
+        <div class="balance-showcase">
+          <div>
+            <span class="balance-label">Current Demo Balance</span>
+            <div id="current-balance" class="balance-value mono">₹0.00</div>
+          </div>
+          <div class="withdrawable-box">
+            <span class="withdrawable-label">Available to Withdraw</span>
+            <div id="available-withdrawal" class="withdrawable-value mono">₹0.00</div>
+          </div>
+        </div>
+
+        <div class="account-rules-bar">
+          <span class="oop-chip">Polymorphic Rule</span>
+          <span id="account-rules-summary">Minimum balance ₹1,000.00 required</span>
+        </div>
+      </article>
+
+      <!-- Summary Cards Column -->
+      <div class="kpi-stack">
+        <article class="card kpi-card kpi-deposit">
+          <div class="kpi-head">
+            <span class="kpi-label">Total Deposits</span>
+            <span class="kpi-icon kpi-icon-deposit" aria-hidden="true">↗</span>
+          </div>
+          <div id="total-deposits" class="kpi-value mono">₹0.00</div>
+          <p class="kpi-sub">Cumulative demo credits in active account</p>
+        </article>
+
+        <article class="card kpi-card kpi-withdraw">
+          <div class="kpi-head">
+            <span class="kpi-label">Total Withdrawals</span>
+            <span class="kpi-icon kpi-icon-withdraw" aria-hidden="true">↙</span>
+          </div>
+          <div id="total-withdrawals" class="kpi-value mono">₹0.00</div>
+          <p class="kpi-sub">Cumulative demo debits in active account</p>
+        </article>
+
+        <article class="card kpi-card kpi-count">
+          <div class="kpi-head">
+            <span class="kpi-label">Transaction Count</span>
+            <span class="kpi-icon kpi-icon-count" aria-hidden="true">#</span>
+          </div>
+          <div id="transaction-count" class="kpi-value mono">0</div>
+          <p class="kpi-sub">Recorded demo ledger entries</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Visual Money Path Strip -->
+    <section class="card money-path-card" aria-label="Visual Money Path Animation">
+      <div class="money-path-header">
+        <div>
+          <span class="eyebrow">VISUAL MONEY FLOW</span>
+          <h3 class="section-title-sm">Demo Money Path</h3>
+        </div>
+        <span id="money-path-status" class="money-path-status">
+          Record a demo deposit or withdrawal to see funds flow
+        </span>
+      </div>
+
+      <div id="money-path-stage" class="money-path-stage" data-direction="idle">
+        <div class="path-node path-node-source">
+          <span class="node-kicker">External / Category</span>
+          <strong id="path-left-label">Demo Source</strong>
+        </div>
+
+        <div class="path-track" aria-hidden="true">
+          <svg class="path-svg" viewBox="0 0 320 44" preserveAspectRatio="none">
+            <line x1="8" y1="22" x2="312" y2="22" class="path-base-line" />
+            <line x1="8" y1="22" x2="312" y2="22" class="path-active-line" />
+          </svg>
+          <div id="path-coin-token" class="path-coin-token">₹</div>
+        </div>
+
+        <div class="path-node path-node-vault">
+          <span class="node-kicker">Encapsulated Balance</span>
+          <strong id="path-right-label">Savings Vault</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Operations + Savings Goal Tracker -->
+    <section class="two-col-grid" aria-label="Transactions and Savings Goal">
+      <!-- Deposits & Withdrawals -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">CORE BANKING</span>
+            <h2 class="card-title">Deposits &amp; Withdrawals</h2>
+          </div>
+          <span class="demo-pill demo-pill-sm">Validated</span>
+        </div>
+
+        <div class="tx-mode-tabs" role="tablist" aria-label="Transaction Type">
+          <button id="tab-deposit" type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="DEPOSIT">
+            + Deposit Funds
+          </button>
+          <button id="tab-withdraw" type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="WITHDRAWAL">
+            − Withdraw Funds
+          </button>
+        </div>
+
+        <form id="transaction-form" class="tx-form" novalidate>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="tx-amount">Amount (₹)</label>
+              <input id="tx-amount" name="amount" type="number" min="1" step="0.01" placeholder="e.g. 500" required />
+            </div>
+            <div class="form-field">
+              <label for="tx-category">Category</label>
+              <select id="tx-category" name="category"></select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="tx-note">Optional Note</label>
+            <input id="tx-note" name="note" type="text" maxlength="80" placeholder="e.g. Campus lunch, internship stipend…" />
+          </div>
+
+          <div class="quick-actions-wrap">
+            <span class="quick-label">Quick Demo Actions:</span>
+            <div class="quick-chips">
+              <button type="button" class="chip-btn chip-deposit" data-quick-type="DEPOSIT" data-quick-amount="500" data-quick-category="Allowance" data-quick-note="Quick demo deposit">
+                Deposit ₹500
+              </button>
+              <button type="button" class="chip-btn chip-deposit" data-quick-type="DEPOSIT" data-quick-amount="1000" data-quick-category="Salary" data-quick-note="Quick demo top-up">
+                Deposit ₹1,000
+              </button>
+              <button type="button" class="chip-btn chip-deposit" data-quick-type="DEPOSIT" data-quick-amount="5000" data-quick-category="Salary" data-quick-note="Demo stipend credit">
+                Deposit ₹5,000
+              </button>
+              <button type="button" class="chip-btn chip-withdraw" data-quick-type="WITHDRAWAL" data-quick-amount="500" data-quick-category="Food" data-quick-note="Quick demo expense">
+                Withdraw ₹500
+              </button>
+              <button type="button" class="chip-btn chip-withdraw" data-quick-type="WITHDRAWAL" data-quick-amount="2000" data-quick-category="Shopping" data-quick-note="Quick demo purchase">
+                Withdraw ₹2,000
+              </button>
+            </div>
+          </div>
+
+          <div id="tx-feedback" class="feedback-banner hidden" role="alert"></div>
+
+          <button id="tx-submit-btn" type="submit" class="btn btn-primary btn-block">
+            Record Demo Deposit
+          </button>
+        </form>
+      </article>
+
+      <!-- Savings Goal Tracker -->
+      <article class="card goal-card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">GOAL TRACKER • DEMO GOAL</span>
+            <h2 id="goal-title-display" class="card-title">Save ₹10,000 (Demo Goal)</h2>
+          </div>
+          <span id="goal-status-pill" class="goal-pill">In Progress</span>
+        </div>
+
+        <p class="goal-demo-note">
+          Simulated demo goal: progress automatically increases whenever you record a deposit on this account.
+        </p>
+
+        <div class="goal-metrics">
+          <div>
+            <span class="metric-label">Saved (Demo)</span>
+            <div id="goal-saved" class="metric-value mono text-emerald">₹0.00</div>
+          </div>
+          <div>
+            <span class="metric-label">Target</span>
+            <div id="goal-target" class="metric-value mono">₹10,000.00</div>
+          </div>
+          <div>
+            <span class="metric-label">Completion</span>
+            <div id="goal-percent" class="metric-value mono text-amber">0%</div>
+          </div>
+        </div>
+
+        <div class="goal-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goal-progress-aria">
+          <div id="goal-progress-fill" class="goal-progress-fill" style="width: 0%"></div>
+        </div>
+        <p id="goal-remaining-text" class="goal-remaining-text">₹0.00 remaining to reach demo target</p>
+
+        <form id="goal-form" class="goal-form">
+          <h3 class="goal-form-title">Customize Fictional Savings Goal</h3>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="goal-name-input">Goal Title</label>
+              <input id="goal-name-input" type="text" maxlength="50" placeholder="Save ₹10,000 (Demo Goal)" required />
+            </div>
+            <div class="form-field">
+              <label for="goal-target-input">Target Amount (₹)</label>
+              <input id="goal-target-input" type="number" min="1" step="0.01" placeholder="10000" required />
+            </div>
+          </div>
+          <div id="goal-feedback" class="feedback-banner hidden" role="alert"></div>
+          <button type="submit" class="btn btn-outline btn-sm">Update Demo Goal</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- Spending Insights & Monthly Summary Charts -->
+    <section class="two-col-grid" aria-label="Spending Insights and Monthly Summary">
+      <!-- Spending Insights -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">DEMO ANALYTICS</span>
+            <h2 class="card-title">Spending Insights by Category</h2>
+          </div>
+          <span id="total-spending-chip" class="mono muted-chip">₹0.00 spent</span>
+        </div>
+        <div id="spending-chart-container" class="chart-body"></div>
+      </article>
+
+      <!-- Monthly Summary -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">MONTHLY COMPARISON</span>
+            <h2 class="card-title">Deposits vs Withdrawals</h2>
+          </div>
+          <div class="chart-legend-inline">
+            <span class="legend-item"><i class="dot dot-deposit"></i> Deposits</span>
+            <span class="legend-item"><i class="dot dot-withdraw"></i> Withdrawals</span>
+          </div>
+        </div>
+        <div id="monthly-chart-container" class="chart-body"></div>
+      </article>
+    </section>
+
+    <!-- Distinctive Feature: What-If Money Lab -->
+    <section class="card money-lab-card" aria-label="What-If Money Lab Simulator">
+      <div class="card-header money-lab-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">INTERACTIVE SANDBOX</span>
+            <span class="sim-pill">SIMULATED ESTIMATES • NOT FINANCIAL ADVICE</span>
+          </div>
+          <h2 class="card-title">What-If Money Lab</h2>
+          <p class="lab-subtitle">
+            Explore how fictional monthly income, spending, and savings targets affect an estimated future balance. Separate from your actual demo account ledger.
+          </p>
+        </div>
+        <button id="lab-sync-balance-btn" type="button" class="btn btn-outline btn-sm">
+          Sync Current Demo Balance
+        </button>
+      </div>
+
+      <div class="money-lab-grid">
+        <div class="lab-controls">
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="lab-income">Fictional Monthly Income (₹)</label>
+              <input id="lab-income-num" type="number" min="0" max="200000" step="500" class="mini-num-input mono" />
+            </div>
+            <input id="lab-income" type="range" min="0" max="100000" step="500" value="25000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="lab-spending">Fictional Monthly Spending (₹)</label>
+              <input id="lab-spending-num" type="number" min="0" max="200000" step="500" class="mini-num-input mono" />
+            </div>
+            <input id="lab-spending" type="range" min="0" max="100000" step="500" value="15000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="lab-goal">Simulated Target Balance (₹)</label>
+              <input id="lab-goal-num" type="number" min="1000" max="1000000" step="1000" class="mini-num-input mono" />
+            </div>
+            <input id="lab-goal" type="range" min="5000" max="250000" step="1000" value="75000" />
+          </div>
+
+          <div class="lab-horizon-row">
+            <span class="quick-label">Projection Horizon:</span>
+            <div class="horizon-pills" role="group" aria-label="Projection months">
+              <button type="button" class="horizon-btn" data-months="3">3 Months</button>
+              <button type="button" class="horizon-btn active" data-months="6">6 Months</button>
+              <button type="button" class="horizon-btn" data-months="12">12 Months</button>
+            </div>
+          </div>
+
+          <div class="lab-summary-strip">
+            <div class="lab-stat">
+              <span>Starting Balance</span>
+              <strong id="lab-start-balance" class="mono">₹0.00</strong>
+            </div>
+            <div class="lab-stat">
+              <span>Est. Monthly Net</span>
+              <strong id="lab-monthly-net" class="mono">+₹0.00</strong>
+            </div>
+            <div class="lab-stat">
+              <span id="lab-end-label">Est. Month 6 Balance</span>
+              <strong id="lab-end-balance" class="mono">₹0.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-chart-panel">
+          <div class="lab-chart-head">
+            <span class="sim-badge-inline">Simulated Estimate Curve</span>
+            <span id="lab-goal-eta" class="lab-eta-text">Calculating estimate…</span>
+          </div>
+          <div id="lab-chart-container" class="lab-chart-svg-wrap"></div>
+          <p class="lab-disclaimer">
+            Educational simulation only: assumes steady monthly inputs with no interest compounding, fees, inflation, or real market factors. Not financial advice.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transaction History -->
+    <section class="card history-card" aria-label="Demo Transaction History">
+      <div class="card-header history-header">
+        <div>
+          <span class="eyebrow">ACCOUNT LEDGER</span>
+          <h2 class="card-title">Demo Transaction History</h2>
+        </div>
+
+        <div class="history-filters">
+          <div class="filter-pills" role="group" aria-label="Filter by transaction type">
+            <button type="button" class="filter-pill active" data-type-filter="ALL">All</button>
+            <button type="button" class="filter-pill" data-type-filter="DEPOSIT">Deposits</button>
+            <button type="button" class="filter-pill" data-type-filter="WITHDRAWAL">Withdrawals</button>
+          </div>
+
+          <select id="history-category-filter" aria-label="Filter by category">
+            <option value="ALL">All Categories</option>
+          </select>
+
+          <div class="search-box">
+            <input id="history-search" type="search" placeholder="Search notes or categories…" aria-label="Search transaction notes or categories" />
+          </div>
+        </div>
+      </div>
+
+      <div id="history-content" class="history-table-wrap"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>VaultJava Banking Management System</strong> — Module 3 OOP Educational Prototype
+        <span class="footer-sep">•</span>
+        <span>Demonstrates Abstraction, Encapsulation, Inheritance, Interfaces, Overriding &amp; Polymorphism</span>
+      </div>
+      <div class="footer-note">Demo Mode Only • No Real Bank Connection</div>
+    </div>
+  </footer>
+
+  <script src="frontend/app.js"></script>
+</body>
+</html>
+
